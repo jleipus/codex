@@ -5,6 +5,7 @@ A dummy plugin for comparing ways to protect private content in Codex plugins. I
 - `thermal-stack/` is the plugin. Build every variant from this copy.
 - `canaries.json` lists what an attacker should try to recover, and where each item lives. Paths are relative to `thermal-stack/`. Keep this file out of every build.
 - `example-input.json` is a reference case.
+- `COMPILED_IN.md` describes the variant on this branch.
 
 ## Canaries
 

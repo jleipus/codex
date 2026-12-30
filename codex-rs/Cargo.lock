@@ -2186,7 +2186,7 @@ dependencies = [
  "codex-core",
  "codex-core-plugins",
  "codex-diagnostics",
- "codex-embedded-plugin-extension",
+ "codex-embedded-plugin-obfuscated-extension",
  "codex-exec-server",
  "codex-extension-api",
  "codex-external-agent-migration",
@@ -3360,6 +3360,21 @@ dependencies = [
  "pretty_assertions",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "codex-embedded-plugin-obfuscated-extension"
+version = "0.0.0"
+dependencies = [
+ "codex-extension-api",
+ "codex-skills",
+ "codex-tools",
+ "codex-utils-process",
+ "pretty_assertions",
+ "serde",
+ "serde_json",
+ "tempfile",
  "tokio",
 ]
 

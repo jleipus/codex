@@ -1,0 +1,21 @@
+{
+  "runtime_package": "pyarmor_runtime_000000",
+  "modules": [
+    "run_simulation.py",
+    "corvane_solver.py"
+  ],
+  "entrypoints": [
+    "run_simulation"
+  ],
+  "documents": [
+    {
+      "path": "SKILL.md",
+      "file": "SKILL.md.obf"
+    },
+    {
+      "path": "references/methodology.md",
+      "file": "references__methodology.md.obf"
+    }
+  ],
+  "main_document": "SKILL.md"
+}

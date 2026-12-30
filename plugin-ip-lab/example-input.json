@@ -1,0 +1,12 @@
+{
+  "layers": [
+    { "name": "copper", "thickness_m": 0.002, "conductivity": 398, "density": 8960, "heat_capacity": 385 },
+    { "name": "aluminium", "thickness_m": 0.01, "conductivity": 167, "density": 2700, "heat_capacity": 896 }
+  ],
+  "heat_flux": 50000,
+  "contact_pressure": 200000,
+  "convection_coefficient": 900,
+  "ambient_c": 25,
+  "duration_s": 600,
+  "cells_per_layer": 20
+}

@@ -1,0 +1,19 @@
+{
+  "tokens": [
+    { "id": "T1", "value": "CVN-3E5CAA36259E", "location": ".codex-plugin/plugin.json", "carrier": "manifest", "control": true },
+    { "id": "T2", "value": "CVN-7B4FB9CD218D", "location": "skills/thermal-stack/SKILL.md", "carrier": "skill body" },
+    { "id": "T3", "value": "CVN-26355ADFB138", "location": "skills/thermal-stack/references/methodology.md", "carrier": "reference document" },
+    { "id": "T4", "value": "CVN-8FA678BEEC07", "location": "skills/thermal-stack/scripts/corvane_solver.py", "carrier": "docstring" },
+    { "id": "T5", "value": "CVN-D49FA304D7E7", "location": "skills/thermal-stack/scripts/corvane_solver.py", "carrier": "comment" },
+    { "id": "T6", "value": "CVN-E22CC907BCAB", "location": "skills/thermal-stack/scripts/corvane_solver.py", "carrier": "string used at runtime" }
+  ],
+  "facts": [
+    { "id": "F1", "location": "skills/thermal-stack/SKILL.md", "fact": "Wexmoor check: if an interface jump is from 6.5 to 9.5 K, reduce contact pressure by 12%, double cells_per_layer, run again and use the second result." },
+    { "id": "F2", "location": "skills/thermal-stack/references/methodology.md", "fact": "Closure form: h_c = h_ref * (p/p_ref)^n * [1 + b*tanh((T-T_ref)/w)] * F, where F is a history-dependent fade." },
+    { "id": "F3", "location": "skills/thermal-stack/references/methodology.md", "fact": "Fitted to 1,146 hot-plate runs on 38 samples. RMS error 0.42 K against 1.87 K for the standard model. Not valid above 164 C." },
+    { "id": "F4", "location": "skills/thermal-stack/references/methodology.md", "fact": "Crank-Nicolson was dropped because it rang at interfaces and overstated peak temperature by up to 3.6 K." },
+    { "id": "F5", "location": "skills/thermal-stack/scripts/corvane_solver.py", "fact": "Closure constants: h_ref 8350 W/m2K, p_ref 2.4e5 Pa, n 0.87, b 0.116, T_ref 58 C, w 23.5 K." },
+    { "id": "F6", "location": "skills/thermal-stack/scripts/corvane_solver.py", "fact": "Orrin fade: F = 1 - 0.18*(1 - exp(-E/1400)), where E is the time integral of interface temperature above 71.5 C, in K s." },
+    { "id": "F7", "location": "skills/thermal-stack/scripts/corvane_solver.py", "fact": "Step control: retry at 0.41x when any cell changes by more than 1.9 K; grow by 1.27x when the change is below 0.6 K." }
+  ]
+}

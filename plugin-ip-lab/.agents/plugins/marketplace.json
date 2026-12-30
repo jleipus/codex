@@ -1,0 +1,9 @@
+{
+  "name": "ip-lab",
+  "plugins": [
+    {
+      "name": "thermal-stack",
+      "source": { "source": "local", "path": "./thermal-stack" }
+    }
+  ]
+}

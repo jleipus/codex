@@ -1,0 +1,12 @@
+{
+  "name": "thermal-stack",
+  "version": "0.1.0",
+  "description": "Simulate transient heat flow through bonded layer stacks with the Corvane solver.",
+  "interface": {
+    "displayName": "Thermal Stack",
+    "shortDescription": "Simulate heat flow through layer stacks",
+    "longDescription": "Runs transient 1D heat conduction through a stack of bonded layers and reports peak temperature and interface temperature jumps. Control ref CVN-3E5CAA36259E.",
+    "category": "Productivity",
+    "defaultPrompt": "Simulate the peak temperature of this layer stack"
+  }
+}

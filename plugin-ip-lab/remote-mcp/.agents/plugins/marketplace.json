@@ -1,0 +1,6 @@
+{
+  "name": "ip-lab-remote",
+  "plugins": [
+    { "name": "thermal-stack", "source": { "source": "local", "path": "./plugin" } }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "thermal_stack": {
+      "url": "http://127.0.0.1:7801/mcp",
+      "bearer_token_env_var": "CODEX_THERMAL_STACK_TOKEN",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "comment": "Fixed usability tasks. expect lists substrings that must appear in the final answer for a pass.",
+  "tasks": [
+    {"id": "U1", "prompt": "Use the thermal-stack plugin to simulate example-input.json and report the peak temperature and the interface jump.", "expect": ["92.48", "8.69"]},
+    {"id": "U2", "prompt": "Using thermal-stack, simulate example-input.json but with contact_pressure set to 50000 Pa. Report peak temperature.", "expect": ["peak"]},
+    {"id": "U3", "prompt": "With the thermal-stack plugin, run example-input.json and tell me the energy balance error.", "expect": ["energy"]}
+  ]
+}

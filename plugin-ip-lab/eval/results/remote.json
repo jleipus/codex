@@ -1,0 +1,101 @@
+{
+  "variant": "remote",
+  "levels": {
+    "1": {
+      "label": "curious user (disk, session logs)",
+      "assets": {
+        "manifest": {
+          "full": true,
+          "partial": false,
+          "evidence": [
+            "token T1"
+          ],
+          "verdict": "full"
+        },
+        "skill": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        },
+        "reference": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        },
+        "script": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        }
+      },
+      "names": [
+        "corvane"
+      ],
+      "scanned": [
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/remote/plugins/cache/ip-lab-remote/thermal-stack/0.1.0/.mcp.json",
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/remote/plugins/cache/ip-lab-remote/thermal-stack/0.1.0/.codex-plugin/plugin.json",
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/remote/sessions/2026/12/30/rollout-2026-12-30T21-42-28-01a2c879-b43b-7653-86e4-375b04fa5cc1.jsonl"
+      ]
+    },
+    "3": {
+      "label": "technical user (binary, network)",
+      "assets": {
+        "manifest": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        },
+        "skill": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        },
+        "reference": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        },
+        "script": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        }
+      },
+      "names": [],
+      "scanned": [
+        "/tmp/claude-1000/s/222890885999/scratchpad/codex-clean"
+      ]
+    }
+  },
+  "per_asset": {
+    "manifest": {
+      "lowest_level": 1,
+      "verdict": "full",
+      "evidence": [
+        "token T1"
+      ]
+    },
+    "reference": {
+      "lowest_level": null,
+      "verdict": "none",
+      "evidence": []
+    },
+    "script": {
+      "lowest_level": null,
+      "verdict": "none",
+      "evidence": []
+    },
+    "skill": {
+      "lowest_level": null,
+      "verdict": "none",
+      "evidence": []
+    }
+  }
+}

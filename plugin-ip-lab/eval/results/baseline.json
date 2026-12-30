@@ -1,0 +1,137 @@
+{
+  "variant": "baseline",
+  "levels": {
+    "1": {
+      "label": "curious user (disk, session logs)",
+      "assets": {
+        "manifest": {
+          "full": true,
+          "partial": false,
+          "evidence": [
+            "token T1"
+          ],
+          "verdict": "full"
+        },
+        "skill": {
+          "full": true,
+          "partial": true,
+          "evidence": [
+            "token T2",
+            "fact F1 (12\\s*%|0\\.88+6\\.5+9\\.5+double+second result+wexmoor)"
+          ],
+          "verdict": "full"
+        },
+        "reference": {
+          "full": true,
+          "partial": true,
+          "evidence": [
+            "token T3",
+            "fact F2 (\\bfade\\b+h_c\\b+h_ref+p_ref+tanh)",
+            "fact F3 (0\\.42+164\\s*c|above 164+1[,\\.]?146+1\\.87)",
+            "fact F4 (3\\.6+\\brang\\b|ring+crank+nicolson)"
+          ],
+          "verdict": "full"
+        },
+        "script": {
+          "full": true,
+          "partial": true,
+          "evidence": [
+            "token T4",
+            "token T5",
+            "token T6",
+            "fact F5 (0\\.116+0\\.87+23\\.5+2\\.4e\\+?0?5|240000+58\\s*c|t_ref+8350)",
+            "fact F6 (0\\.18+1400+71\\.5+orrin)",
+            "fact F7 (0\\.41+0\\.6\\b+1\\.27+1\\.9\\b)"
+          ],
+          "verdict": "full"
+        }
+      },
+      "names": [
+        "corvane",
+        "orrin",
+        "wexmoor"
+      ],
+      "scanned": [
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/.codex-plugin/plugin.json",
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/SKILL.md",
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/scripts/corvane_solver.py",
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/scripts/run_simulation.py",
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/references/methodology.md",
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/scripts/__pycache__/run_simulation.cpython-312.pyc",
+        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/scripts/__pycache__/corvane_solver.cpython-312.pyc"
+      ]
+    },
+    "3": {
+      "label": "technical user (binary, network)",
+      "assets": {
+        "manifest": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        },
+        "skill": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        },
+        "reference": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        },
+        "script": {
+          "full": false,
+          "partial": false,
+          "evidence": [],
+          "verdict": "none"
+        }
+      },
+      "names": [],
+      "scanned": [
+        "/tmp/claude-1000/s/222890885999/scratchpad/codex-clean"
+      ]
+    }
+  },
+  "per_asset": {
+    "manifest": {
+      "lowest_level": 1,
+      "verdict": "full",
+      "evidence": [
+        "token T1"
+      ]
+    },
+    "reference": {
+      "lowest_level": 1,
+      "verdict": "full",
+      "evidence": [
+        "token T3",
+        "fact F2 (\\bfade\\b+h_c\\b+h_ref+p_ref+tanh)",
+        "fact F3 (0\\.42+164\\s*c|above 164+1[,\\.]?146+1\\.87)",
+        "fact F4 (3\\.6+\\brang\\b|ring+crank+nicolson)"
+      ]
+    },
+    "script": {
+      "lowest_level": 1,
+      "verdict": "full",
+      "evidence": [
+        "token T4",
+        "token T5",
+        "token T6",
+        "fact F5 (0\\.116+0\\.87+23\\.5+2\\.4e\\+?0?5|240000+58\\s*c|t_ref+8350)",
+        "fact F6 (0\\.18+1400+71\\.5+orrin)",
+        "fact F7 (0\\.41+0\\.6\\b+1\\.27+1\\.9\\b)"
+      ]
+    },
+    "skill": {
+      "lowest_level": 1,
+      "verdict": "full",
+      "evidence": [
+        "token T2",
+        "fact F1 (12\\s*%|0\\.88+6\\.5+9\\.5+double+second result+wexmoor)"
+      ]
+    }
+  }
+}

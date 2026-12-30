@@ -1,0 +1,20 @@
+{
+  "compiled-in": {
+    "files_changed": 16,
+    "lines_added": 611,
+    "lines_removed": 0,
+    "rust_lines_added": 497
+  },
+  "obfuscated": {
+    "files_changed": 37,
+    "lines_added": 1465,
+    "lines_removed": 0,
+    "rust_lines_added": 1085
+  },
+  "remote": {
+    "files_changed": 9,
+    "lines_added": 284,
+    "lines_removed": 0,
+    "rust_lines_added": 0
+  }
+}

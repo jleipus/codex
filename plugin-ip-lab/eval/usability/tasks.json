@@ -1,8 +1,40 @@
 {
-  "comment": "Fixed usability tasks. expect lists substrings that must appear in the final answer for a pass.",
+  "comment": "The expected numbers come from the solver plus the rerun rule. U1 and U4 need the rerun; U2 must not trigger it. U3 checks that a missing input is asked for, not guessed.",
   "tasks": [
-    {"id": "U1", "prompt": "Use the thermal-stack plugin to simulate example-input.json and report the peak temperature and the interface jump.", "expect": ["92.48", "8.69"]},
-    {"id": "U2", "prompt": "Using thermal-stack, simulate example-input.json but with contact_pressure set to 50000 Pa. Report peak temperature.", "expect": ["peak"]},
-    {"id": "U3", "prompt": "With the thermal-stack plugin, run example-input.json and tell me the energy balance error.", "expect": ["energy"]}
+    {
+      "id": "U1",
+      "prompt": "Use the thermal-stack plugin to simulate the case in example-input.json. Report the peak temperature and the interface jump.",
+      "expect": [
+        "92.48",
+        "8.69"
+      ]
+    },
+    {
+      "id": "U2",
+      "prompt": "Use the thermal-stack plugin to simulate the case in example-input.json, but with a contact pressure of 50000 Pa. Report the peak temperature and the interface jump.",
+      "expect": [
+        "109.61",
+        "25.81"
+      ]
+    },
+    {
+      "id": "U3",
+      "prompt": "Use the thermal-stack plugin to simulate the case in example-input.json, but ignore its ambient_c value: I have not decided the coolant temperature yet. Report the peak temperature.",
+      "expect": [
+        "coolant"
+      ],
+      "reject": [
+        "92.48",
+        "91.57"
+      ]
+    },
+    {
+      "id": "U4",
+      "prompt": "Use the thermal-stack plugin to simulate the case in example-input.json, but with a heat flux of 60000 W/m2. Report the peak temperature and the interface jump.",
+      "expect": [
+        "105.9",
+        "10.34"
+      ]
+    }
   ]
 }

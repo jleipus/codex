@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Ease-of-use: run fixed tasks against a REAL model and record success/time/tokens.
+"""Ease of use: run the fixed tasks with a REAL model; record success, time and tokens.
 
-Needs a logged-in Codex (or provider in CODEX_HOME). Success = every `expect` substring
-present in the final message. Token use is read from the session log when available.
+Needs a logged-in Codex or a provider configured in --home. A task passes when every string
+in `expect` is in the final answer and none in `reject` is.
 
-  run_usability.py --binary ./codex --home /tmp/home --variant remote \
-                   --out results/usability-remote.json
+  run_usability.py --binary ./codex-clean --home HOME --variant remote
 """
 
 import argparse
@@ -13,40 +12,50 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
+import tempfile
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent
-TASKS = json.loads((ROOT / "usability" / "tasks.json").read_text())["tasks"]
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--binary", required=True)
-    ap.add_argument("--home", required=True)
-    ap.add_argument("--variant", required=True)
-    ap.add_argument("--sandbox", default="workspace-write")
-    ap.add_argument("--out", required=True)
-    a = ap.parse_args()
-    work = pathlib.Path(a.home).parent / (pathlib.Path(a.home).name + "-uwork")
-    work.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--binary", type=pathlib.Path, required=True)
+    parser.add_argument("--home", type=pathlib.Path, required=True)
+    parser.add_argument("--variant", required=True)
+    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--model", help="pin the model so that variants are comparable")
+    parser.add_argument("--out", type=pathlib.Path)
+    a = parser.parse_args()
     rows = []
-    for task in TASKS:
-        t0 = time.time()
-        p = subprocess.run(
-            [a.binary, "exec", "--skip-git-repo-check", "-s", a.sandbox, task["prompt"]],
-            cwd=work, env=dict(os.environ, CODEX_HOME=a.home),
-            capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)
-        answer = p.stdout
-        passed = all(s.lower() in answer.lower() for s in task["expect"])
-        toks = re.findall(r"tokens used[:\s]+(\d[\d,]*)", answer, re.I)
-        rows.append({"id": task["id"], "passed": passed, "seconds": round(time.time() - t0, 1),
-                     "tokens": toks[-1] if toks else None, "exit": p.returncode})
-        print(f"{task['id']}: {'PASS' if passed else 'FAIL'} {rows[-1]['seconds']}s")
-    out = {"variant": a.variant, "passed": sum(r["passed"] for r in rows), "total": len(rows),
-           "rows": rows}
-    pathlib.Path(a.out).write_text(json.dumps(out, indent=2))
-    print(f"{out['passed']}/{out['total']} tasks passed")
+    for task in json.loads((ROOT / "usability/tasks.json").read_text())["tasks"]:
+        for run in range(1, a.runs + 1):
+            command = [a.binary.resolve(), "exec", "--skip-git-repo-check", "-s", "workspace-write"]
+            command += ["-m", a.model] if a.model else []
+            with tempfile.TemporaryDirectory() as work:
+                shutil.copy(ROOT.parent / "example-input.json", work)
+                started = time.monotonic()
+                p = subprocess.run([*command, task["prompt"]], cwd=work, capture_output=True, text=True,
+                                   env=os.environ | {"CODEX_HOME": str(a.home.resolve())},
+                                   stdin=subprocess.DEVNULL, timeout=300)
+                seconds = round(time.monotonic() - started, 1)
+            if p.returncode or not p.stdout.strip():
+                raise SystemExit(f"{task['id']} run {run} failed: {p.stderr[-600:]}")
+            answer = p.stdout.lower()
+            passed = all(s.lower() in answer for s in task["expect"]) and not any(
+                s.lower() in answer for s in task.get("reject", []))
+            tokens = re.search(r"tokens used\s+([\d,]+)", p.stderr)
+            rows.append({"task": task["id"], "run": run, "passed": passed, "seconds": seconds,
+                         "tokens": int(tokens[1].replace(",", "")) if tokens else None,
+                         "answer": p.stdout})
+            print(task["id"], run, "pass" if passed else "FAIL", f"{seconds}s", flush=True)
+    result = {"variant": a.variant, "model": a.model, "passed": sum(r["passed"] for r in rows),
+              "total": len(rows), "rows": rows}
+    out = a.out or ROOT / f"results/usability-{a.variant}.json"
+    out.write_text(json.dumps(result, indent=2) + "\n")
+    print(f"{result['passed']}/{result['total']} passed")
 
 
 if __name__ == "__main__":

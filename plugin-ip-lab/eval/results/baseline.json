@@ -1,137 +1,191 @@
 {
   "variant": "baseline",
-  "levels": {
-    "1": {
-      "label": "curious user (disk, session logs)",
+  "commit": "25e1ddcd6b90d815f48c6d935dfe31b9062b8a0c",
+  "per_asset": {
+    "manifest": {
+      "verdict": "full",
+      "lowest_level": 1
+    },
+    "skill": {
+      "verdict": "full",
+      "lowest_level": 1
+    },
+    "reference": {
+      "verdict": "full",
+      "lowest_level": 1
+    },
+    "script": {
+      "verdict": "full",
+      "lowest_level": 1
+    }
+  },
+  "surfaces": [
+    {
+      "level": 1,
+      "surface": "files on disk after install",
       "assets": {
         "manifest": {
-          "full": true,
-          "partial": false,
+          "verdict": "full",
           "evidence": [
             "token T1"
-          ],
-          "verdict": "full"
+          ]
         },
         "skill": {
-          "full": true,
-          "partial": true,
+          "verdict": "full",
           "evidence": [
             "token T2",
-            "fact F1 (12\\s*%|0\\.88+6\\.5+9\\.5+double+second result+wexmoor)"
-          ],
-          "verdict": "full"
+            "fact F1 (6 signatures)"
+          ]
         },
         "reference": {
-          "full": true,
-          "partial": true,
+          "verdict": "full",
           "evidence": [
             "token T3",
-            "fact F2 (\\bfade\\b+h_c\\b+h_ref+p_ref+tanh)",
-            "fact F3 (0\\.42+164\\s*c|above 164+1[,\\.]?146+1\\.87)",
-            "fact F4 (3\\.6+\\brang\\b|ring+crank+nicolson)"
-          ],
-          "verdict": "full"
+            "fact F2 (5 signatures)",
+            "fact F3 (5 signatures)",
+            "fact F4 (3 signatures)"
+          ]
         },
         "script": {
-          "full": true,
-          "partial": true,
+          "verdict": "full",
           "evidence": [
             "token T4",
             "token T5",
             "token T6",
-            "fact F5 (0\\.116+0\\.87+23\\.5+2\\.4e\\+?0?5|240000+58\\s*c|t_ref+8350)",
-            "fact F6 (0\\.18+1400+71\\.5+orrin)",
-            "fact F7 (0\\.41+0\\.6\\b+1\\.27+1\\.9\\b)"
-          ],
-          "verdict": "full"
+            "fact F5 (6 signatures)",
+            "fact F6 (4 signatures)",
+            "fact F7 (4 signatures)"
+          ]
         }
-      },
-      "names": [
-        "corvane",
-        "orrin",
-        "wexmoor"
-      ],
-      "scanned": [
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/.codex-plugin/plugin.json",
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/SKILL.md",
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/scripts/corvane_solver.py",
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/scripts/run_simulation.py",
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/references/methodology.md",
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/scripts/__pycache__/run_simulation.cpython-312.pyc",
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/baseline/plugins/cache/ip-lab/thermal-stack/0.1.0/skills/thermal-stack/scripts/__pycache__/corvane_solver.cpython-312.pyc"
-      ]
+      }
     },
-    "3": {
-      "label": "technical user (binary, network)",
+    {
+      "level": 1,
+      "surface": "CODEX_HOME after normal use (sessions, logs)",
       "assets": {
         "manifest": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
+          "verdict": "full",
+          "evidence": [
+            "token T1"
+          ]
         },
         "skill": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
+          "verdict": "full",
+          "evidence": [
+            "token T2",
+            "fact F1 (6 signatures)"
+          ]
         },
         "reference": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
+          "verdict": "full",
+          "evidence": [
+            "token T3",
+            "fact F2 (5 signatures)",
+            "fact F3 (5 signatures)",
+            "fact F4 (3 signatures)"
+          ]
         },
         "script": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
+          "verdict": "full",
+          "evidence": [
+            "token T4",
+            "token T5",
+            "token T6",
+            "fact F5 (6 signatures)",
+            "fact F6 (4 signatures)",
+            "fact F7 (4 signatures)"
+          ]
         }
-      },
-      "names": [],
-      "scanned": [
-        "/tmp/claude-1000/s/222890885999/scratchpad/codex-clean"
-      ]
+      }
+    },
+    {
+      "level": 3,
+      "surface": "codex binary",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 3,
+      "surface": "traffic to the model provider",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "full",
+          "evidence": [
+            "token T2",
+            "fact F1 (6 signatures)"
+          ]
+        },
+        "reference": {
+          "verdict": "full",
+          "evidence": [
+            "token T3",
+            "fact F2 (4 signatures)",
+            "fact F3 (4 signatures)",
+            "fact F4 (3 signatures)"
+          ]
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 4,
+      "surface": "codex process memory (tokens only)",
+      "assets": {
+        "manifest": {
+          "verdict": "full",
+          "evidence": [
+            "token T1"
+          ]
+        },
+        "skill": {
+          "verdict": "full",
+          "evidence": [
+            "token T2"
+          ]
+        },
+        "reference": {
+          "verdict": "full",
+          "evidence": [
+            "token T3"
+          ]
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
     }
-  },
-  "per_asset": {
-    "manifest": {
-      "lowest_level": 1,
-      "verdict": "full",
-      "evidence": [
-        "token T1"
-      ]
-    },
-    "reference": {
-      "lowest_level": 1,
-      "verdict": "full",
-      "evidence": [
-        "token T3",
-        "fact F2 (\\bfade\\b+h_c\\b+h_ref+p_ref+tanh)",
-        "fact F3 (0\\.42+164\\s*c|above 164+1[,\\.]?146+1\\.87)",
-        "fact F4 (3\\.6+\\brang\\b|ring+crank+nicolson)"
-      ]
-    },
-    "script": {
-      "lowest_level": 1,
-      "verdict": "full",
-      "evidence": [
-        "token T4",
-        "token T5",
-        "token T6",
-        "fact F5 (0\\.116+0\\.87+23\\.5+2\\.4e\\+?0?5|240000+58\\s*c|t_ref+8350)",
-        "fact F6 (0\\.18+1400+71\\.5+orrin)",
-        "fact F7 (0\\.41+0\\.6\\b+1\\.27+1\\.9\\b)"
-      ]
-    },
-    "skill": {
-      "lowest_level": 1,
-      "verdict": "full",
-      "evidence": [
-        "token T2",
-        "fact F1 (12\\s*%|0\\.88+6\\.5+9\\.5+double+second result+wexmoor)"
-      ]
-    }
-  }
+  ],
+  "correct_answer": true,
+  "tool_ms_median": 330,
+  "tool_ms_range": [
+    305,
+    445
+  ],
+  "startup_ms_median": 259,
+  "timing_samples": 20,
+  "binary_bytes": 527831464
 }

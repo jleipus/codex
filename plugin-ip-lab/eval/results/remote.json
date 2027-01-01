@@ -1,101 +1,397 @@
 {
   "variant": "remote",
-  "levels": {
-    "1": {
-      "label": "curious user (disk, session logs)",
-      "assets": {
-        "manifest": {
-          "full": true,
-          "partial": false,
-          "evidence": [
-            "token T1"
-          ],
-          "verdict": "full"
-        },
-        "skill": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        },
-        "reference": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        },
-        "script": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        }
-      },
-      "names": [
-        "corvane"
-      ],
-      "scanned": [
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/remote/plugins/cache/ip-lab-remote/thermal-stack/0.1.0/.mcp.json",
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/remote/plugins/cache/ip-lab-remote/thermal-stack/0.1.0/.codex-plugin/plugin.json",
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/remote/sessions/2026/12/30/rollout-2026-12-30T21-42-28-01a2c879-b43b-7653-86e4-375b04fa5cc1.jsonl"
-      ]
-    },
-    "3": {
-      "label": "technical user (binary, network)",
-      "assets": {
-        "manifest": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        },
-        "skill": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        },
-        "reference": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        },
-        "script": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        }
-      },
-      "names": [],
-      "scanned": [
-        "/tmp/claude-1000/s/222890885999/scratchpad/codex-clean"
-      ]
-    }
-  },
+  "commit": "25e1ddcd6b90d815f48c6d935dfe31b9062b8a0c",
   "per_asset": {
     "manifest": {
-      "lowest_level": 1,
       "verdict": "full",
-      "evidence": [
-        "token T1"
-      ]
-    },
-    "reference": {
-      "lowest_level": null,
-      "verdict": "none",
-      "evidence": []
-    },
-    "script": {
-      "lowest_level": null,
-      "verdict": "none",
-      "evidence": []
+      "lowest_level": 1
     },
     "skill": {
-      "lowest_level": null,
+      "verdict": "partial",
+      "lowest_level": 4
+    },
+    "reference": {
       "verdict": "none",
-      "evidence": []
+      "lowest_level": null
+    },
+    "script": {
+      "verdict": "partial",
+      "lowest_level": 4
     }
+  },
+  "surfaces": [
+    {
+      "level": 1,
+      "surface": "files on disk after install",
+      "assets": {
+        "manifest": {
+          "verdict": "full",
+          "evidence": [
+            "token T1"
+          ]
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 1,
+      "surface": "CODEX_HOME after normal use (sessions, logs)",
+      "assets": {
+        "manifest": {
+          "verdict": "full",
+          "evidence": [
+            "token T1"
+          ]
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 3,
+      "surface": "codex binary",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 3,
+      "surface": "traffic to the model provider",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 4,
+      "surface": "codex process memory (tokens only)",
+      "assets": {
+        "manifest": {
+          "verdict": "full",
+          "evidence": [
+            "token T1"
+          ]
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 3,
+      "surface": "server replies, including errors",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 4,
+      "surface": "behaviour inferred by calling the tool",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "partial",
+          "evidence": [
+            "rerun band, lower edge (K) = 6.49",
+            "rerun band, upper edge (K) = 9.51",
+            "rerun pressure factor = 0.875"
+          ]
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "partial",
+          "evidence": [
+            "pressure exponent n = 0.861"
+          ]
+        }
+      }
+    }
+  ],
+  "correct_answer": true,
+  "tool_ms_median": 48,
+  "tool_ms_range": [
+    45,
+    55
+  ],
+  "startup_ms_median": 304,
+  "timing_samples": 20,
+  "binary_bytes": 527831464,
+  "server_down": {
+    "exit_code": 1,
+    "model_requests": 0,
+    "stderr": "ransport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:7811/mcp), when send initialize request (code -32603)\n"
+  },
+  "default_approval_output": "[{\"type\": \"input_text\", \"text\": \"Wall time: 0.0077 seconds\\nOutput:\"}, {\"type\": \"input_text\", \"text\": \"MCP tool call requires approval, but approval policy is never\"}]",
+  "probe": {
+    "normal_result": {
+      "peak_temperature_c": 92.48,
+      "interface_jumps_k": [
+        {
+          "between": [
+            "copper",
+            "aluminium"
+          ],
+          "jump": 8.69
+        }
+      ],
+      "energy_balance_error": 2.3e-11,
+      "steps": 117,
+      "run_id": "5c076ed247ca"
+    },
+    "unauthenticated_status": {
+      "no token": 401,
+      "wrong token": 401
+    },
+    "calls": 70,
+    "curve": [
+      [
+        20000,
+        2.92
+      ],
+      [
+        22000,
+        3.17
+      ],
+      [
+        24000,
+        3.42
+      ],
+      [
+        26000,
+        3.66
+      ],
+      [
+        28000,
+        3.9
+      ],
+      [
+        30000,
+        4.13
+      ],
+      [
+        32000,
+        4.35
+      ],
+      [
+        34000,
+        4.58
+      ],
+      [
+        36000,
+        4.8
+      ],
+      [
+        38000,
+        5.13
+      ],
+      [
+        40000,
+        5.9
+      ],
+      [
+        42000,
+        6.35
+      ],
+      [
+        44000,
+        7.6
+      ],
+      [
+        46000,
+        7.99
+      ],
+      [
+        48000,
+        8.35
+      ],
+      [
+        50000,
+        8.69
+      ],
+      [
+        52000,
+        9.02
+      ],
+      [
+        54000,
+        9.35
+      ],
+      [
+        56000,
+        9.68
+      ],
+      [
+        58000,
+        10.01
+      ],
+      [
+        60000,
+        10.34
+      ],
+      [
+        62000,
+        9.55
+      ],
+      [
+        64000,
+        9.85
+      ],
+      [
+        66000,
+        10.15
+      ],
+      [
+        68000,
+        10.45
+      ],
+      [
+        70000,
+        10.76
+      ],
+      [
+        72000,
+        11.06
+      ],
+      [
+        74000,
+        11.36
+      ],
+      [
+        76000,
+        11.67
+      ],
+      [
+        78000,
+        11.97
+      ],
+      [
+        80000,
+        12.28
+      ]
+    ],
+    "parameters": {
+      "rerun band, lower edge (K)": {
+        "asset": "skill",
+        "estimate": 6.49,
+        "true": 6.5,
+        "recovered": true
+      },
+      "rerun band, upper edge (K)": {
+        "asset": "skill",
+        "estimate": 9.51,
+        "true": 9.5,
+        "recovered": true
+      },
+      "rerun pressure factor": {
+        "asset": "skill",
+        "estimate": 0.875,
+        "true": 0.88,
+        "recovered": true
+      },
+      "pressure exponent n": {
+        "asset": "script",
+        "estimate": 0.861,
+        "true": 0.87,
+        "recovered": true
+      }
+    }
+  },
+  "denial_of_service": {
+    "input": "heat_flux = 1e9",
+    "gave_up_after_seconds": 10,
+    "rows": [
+      {
+        "stuck_calls": 0,
+        "second_user_seconds": 1.2
+      },
+      {
+        "stuck_calls": 1,
+        "second_user_seconds": 1.5
+      },
+      {
+        "stuck_calls": 46,
+        "second_user_seconds": null
+      }
+    ]
   }
 }

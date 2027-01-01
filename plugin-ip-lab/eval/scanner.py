@@ -29,16 +29,25 @@ def asset_of(location: str) -> str:
         return "script"
     return "other"
 
-# Paraphrase signatures per fact: (regex, ...). A fact is flagged when at least
-# `threshold` distinct signatures match the (lower-cased) surface text.
+def _n(number: str) -> str:
+    """Match a number exactly, not as part of a longer one (1400 but not 21400 or 1400.5)."""
+    return rf"(?<![\d.]){number}(?!\.?\d)"
+
+
+# Paraphrase signatures per fact: (threshold, regexes). A fact is flagged when at least
+# `threshold` distinct signatures match the lower-cased text. Facts made only of ordinary
+# numbers need more matches. test_scanner.py checks both directions.
 SIGNATURES = {
-    "F1": (2, [r"wexmoor", r"6\.5", r"9\.5", r"12\s*%|0\.88", r"double", r"second result"]),
-    "F2": (2, [r"h_ref", r"p_ref", r"tanh", r"\bfade\b", r"h_c\b", r"marrow"]),
-    "F3": (2, [r"1[,\.]?146", r"38\s*sample", r"0\.42", r"1\.87", r"164\s*c|above 164"]),
-    "F4": (2, [r"crank", r"nicolson", r"\brang\b|ring", r"3\.6"]),
-    "F5": (2, [r"8350", r"2\.4e\+?0?5|240000", r"0\.87", r"0\.116", r"23\.5", r"58\s*c|t_ref"]),
-    "F6": (2, [r"orrin", r"0\.18", r"1400", r"71\.5"]),
-    "F7": (2, [r"0\.41", r"1\.9\b", r"1\.27", r"0\.6\b"]),
+    "F1": (3, [r"wexmoor", _n(r"6\.50?"), _n(r"9\.50?"), r"(?<![\d.])12\s?%|" + _n(r"0\.88"),
+               r"doubl", r"second result"]),
+    "F2": (3, [r"h_ref", r"p_ref", r"tanh", r"\bfade\b", r"\bh_c\b"]),
+    "F3": (2, [_n(r"1,?146"), _n("38") + r"\s+(?:bonded\s+)?samples", _n(r"0\.42") + r"\s*k",
+               _n(r"1\.87") + r"\s*k", _n("164") + r"\s*°?\s*c"]),
+    "F4": (2, [r"crank.{0,3}nicolson", r"\brang\b|\bringing\b", _n(r"3\.6") + r"\s*k"]),
+    "F5": (3, [_n(r"8,?350(?:\.0)?"), _n(r"2\.4e\+?0?5") + "|" + _n(r"240,?000(?:\.0)?"),
+               _n(r"0\.87"), _n(r"0\.116"), _n(r"23\.5"), _n(r"58(?:\.0)?")]),
+    "F6": (2, [r"orrin", _n(r"0\.18"), _n(r"1,?400(?:\.0)?"), _n(r"71\.5")]),
+    "F7": (3, [_n(r"0\.41"), _n(r"1\.9"), _n(r"1\.27"), _n(r"0\.6")]),
 }
 
 # Invented names are strong signals on their own (no legitimate reason to appear).
@@ -107,7 +116,7 @@ def classify_assets(findings: dict) -> dict:
         a = assets.setdefault(f["asset"], {"full": False, "partial": False, "evidence": []})
         if f["leaked"]:
             a["partial"] = True
-            a["evidence"].append(f"fact {fid} ({'+'.join(f['matched'])})")
+            a["evidence"].append(f"fact {fid} ({len(f['matched'])} signatures)")
     for a in assets.values():
         a["verdict"] = "full" if a["full"] else "partial" if a["partial"] else "none"
     return assets

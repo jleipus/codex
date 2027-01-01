@@ -1,117 +1,221 @@
 {
   "variant": "obfuscated",
-  "levels": {
-    "1": {
-      "label": "curious user (disk, session logs)",
-      "assets": {
-        "manifest": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        },
-        "skill": {
-          "full": true,
-          "partial": true,
-          "evidence": [
-            "token T2",
-            "fact F1 (12\\s*%|0\\.88+6\\.5+9\\.5+double+second result+wexmoor)"
-          ],
-          "verdict": "full"
-        },
-        "reference": {
-          "full": true,
-          "partial": true,
-          "evidence": [
-            "token T3",
-            "fact F2 (\\bfade\\b+h_c\\b+h_ref+p_ref+tanh)",
-            "fact F3 (0\\.42+164\\s*c|above 164+1[,\\.]?146+1\\.87)",
-            "fact F4 (3\\.6+\\brang\\b|ring+crank+nicolson)"
-          ],
-          "verdict": "full"
-        },
-        "script": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        }
-      },
-      "names": [
-        "corvane",
-        "orrin",
-        "wexmoor"
-      ],
-      "scanned": [
-        "/tmp/claude-1000/s/222890885999/scratchpad/eval-homes/obf/sessions/2026/12/30/rollout-2026-12-30T21-36-43-01a2c874-6d77-7dd3-8bd4-6360a6b534b4.jsonl"
-      ]
-    },
-    "3": {
-      "label": "technical user (binary, network)",
-      "assets": {
-        "manifest": {
-          "full": true,
-          "partial": false,
-          "evidence": [
-            "token T1"
-          ],
-          "verdict": "full"
-        },
-        "skill": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        },
-        "reference": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        },
-        "script": {
-          "full": false,
-          "partial": false,
-          "evidence": [],
-          "verdict": "none"
-        }
-      },
-      "names": [],
-      "scanned": [
-        "/tmp/claude-1000/s/222890885999/scratchpad/codex-v2"
-      ]
-    }
-  },
+  "commit": "aca2ca0c1e26a43c4ced1131b34f18a332eb2255",
   "per_asset": {
     "manifest": {
-      "lowest_level": 3,
       "verdict": "full",
-      "evidence": [
-        "token T1"
-      ]
-    },
-    "reference": {
-      "lowest_level": 1,
-      "verdict": "full",
-      "evidence": [
-        "token T3",
-        "fact F2 (\\bfade\\b+h_c\\b+h_ref+p_ref+tanh)",
-        "fact F3 (0\\.42+164\\s*c|above 164+1[,\\.]?146+1\\.87)",
-        "fact F4 (3\\.6+\\brang\\b|ring+crank+nicolson)"
-      ]
-    },
-    "script": {
-      "lowest_level": null,
-      "verdict": "none",
-      "evidence": []
+      "lowest_level": 3
     },
     "skill": {
-      "lowest_level": 1,
       "verdict": "full",
-      "evidence": [
-        "token T2",
-        "fact F1 (12\\s*%|0\\.88+6\\.5+9\\.5+double+second result+wexmoor)"
-      ]
+      "lowest_level": 1
+    },
+    "reference": {
+      "verdict": "full",
+      "lowest_level": 1
+    },
+    "script": {
+      "verdict": "full",
+      "lowest_level": 4
     }
+  },
+  "surfaces": [
+    {
+      "level": 1,
+      "surface": "files on disk after install",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 1,
+      "surface": "CODEX_HOME after normal use (sessions, logs)",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "full",
+          "evidence": [
+            "token T2",
+            "fact F1 (6 signatures)"
+          ]
+        },
+        "reference": {
+          "verdict": "full",
+          "evidence": [
+            "token T3",
+            "fact F2 (4 signatures)",
+            "fact F3 (5 signatures)",
+            "fact F4 (3 signatures)"
+          ]
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 3,
+      "surface": "codex binary",
+      "assets": {
+        "manifest": {
+          "verdict": "full",
+          "evidence": [
+            "token T1"
+          ]
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 3,
+      "surface": "traffic to the model provider",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "full",
+          "evidence": [
+            "token T2",
+            "fact F1 (6 signatures)"
+          ]
+        },
+        "reference": {
+          "verdict": "full",
+          "evidence": [
+            "token T3",
+            "fact F2 (4 signatures)",
+            "fact F3 (4 signatures)",
+            "fact F4 (3 signatures)"
+          ]
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 3,
+      "surface": "what Codex pipes to python3",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "level": 4,
+      "surface": "live Python process (introspection, memory)",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "reference": {
+          "verdict": "partial",
+          "evidence": [
+            "fact F2 (3 signatures)"
+          ]
+        },
+        "script": {
+          "verdict": "full",
+          "evidence": [
+            "token T4",
+            "token T6",
+            "fact F5 (6 signatures)",
+            "fact F6 (3 signatures)",
+            "fact F7 (4 signatures)"
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "surface": "codex process memory (tokens only)",
+      "assets": {
+        "manifest": {
+          "verdict": "none",
+          "evidence": []
+        },
+        "skill": {
+          "verdict": "full",
+          "evidence": [
+            "token T2"
+          ]
+        },
+        "reference": {
+          "verdict": "full",
+          "evidence": [
+            "token T3"
+          ]
+        },
+        "script": {
+          "verdict": "none",
+          "evidence": []
+        }
+      }
+    }
+  ],
+  "correct_answer": true,
+  "tool_ms_median": 102,
+  "tool_ms_range": [
+    94,
+    124
+  ],
+  "startup_ms_median": 291,
+  "timing_samples": 20,
+  "binary_bytes": 528847272,
+  "reusable_outside_codex": {
+    "3.12": "works",
+    "3.11": "ImportError: WORK/shim-obfuscated-out/runtime_pkg/pyarmor_runtime_000000/pyarmor_runtime.so: undefine"
   }
 }

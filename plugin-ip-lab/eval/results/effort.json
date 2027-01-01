@@ -1,20 +1,42 @@
 {
   "compiled-in": {
-    "files_changed": 16,
-    "lines_added": 611,
-    "lines_removed": 0,
-    "rust_lines_added": 497
+    "lines_added": {
+      "code": 473,
+      "tests": 77,
+      "docs": 46,
+      "generated": 15
+    },
+    "existing_codex_files_changed": [
+      "codex-rs/Cargo.lock",
+      "codex-rs/Cargo.toml",
+      "codex-rs/app-server/Cargo.toml",
+      "codex-rs/app-server/src/extensions.rs"
+    ],
+    "commit": "c79473dd4ee11405884a6326162dae659d6a2c63"
   },
   "obfuscated": {
-    "files_changed": 37,
-    "lines_added": 1465,
-    "lines_removed": 0,
-    "rust_lines_added": 1085
+    "lines_added": {
+      "code": 653,
+      "tests": 105,
+      "docs": 42,
+      "generated": 58
+    },
+    "existing_codex_files_changed": [
+      "codex-rs/Cargo.lock",
+      "codex-rs/Cargo.toml",
+      "codex-rs/app-server/Cargo.toml",
+      "codex-rs/app-server/src/extensions.rs"
+    ],
+    "commit": "aca2ca0c1e26a43c4ced1131b34f18a332eb2255"
   },
   "remote": {
-    "files_changed": 9,
-    "lines_added": 284,
-    "lines_removed": 0,
-    "rust_lines_added": 0
+    "lines_added": {
+      "code": 161,
+      "tests": 48,
+      "docs": 75,
+      "generated": 0
+    },
+    "existing_codex_files_changed": [],
+    "commit": "25e1ddcd6b90d815f48c6d935dfe31b9062b8a0c"
   }
 }

@@ -1,54 +1,41 @@
 #!/usr/bin/env python3
-"""Implementation-effort metrics per variant, from git.
+"""Count what each variant added, from git, and write results/effort.json.
 
-Counts files and lines each variant adds over the base plugin branch, which is the
-objective part of 'effort'. Hours and upkeep are recorded by hand in the report.
-
-  effort.py --base ip-lab/base --out results/effort.json \
-            compiled-in=ip-lab/compiled-in obfuscated=ip-lab/compiled-in-obfuscated \
-            remote=ip-lab/remote-mcp
+Each variant is compared with the branch it was built on. Variant 2 is a complete crate of
+its own, so its numbers do not include variant 1.
 """
 
-import argparse
 import json
 import pathlib
 import subprocess
 
-
-def diffstat(base, branch):
-    out = subprocess.run(["git", "diff", "--numstat", f"{base}...{branch}"],
-                         capture_output=True, text=True, check=True).stdout
-    files = added = removed = 0
-    rust = 0
-    for line in out.splitlines():
-        parts = line.split("\t")
-        if len(parts) != 3:
-            continue
-        a, r, path = parts
-        files += 1
-        added += int(a) if a.isdigit() else 0
-        removed += int(r) if r.isdigit() else 0
-        if path.endswith(".rs"):
-            rust += int(a) if a.isdigit() else 0
-    return {"files_changed": files, "lines_added": added, "lines_removed": removed,
-            "rust_lines_added": rust}
+ROOT = pathlib.Path(__file__).resolve().parent
+VARIANTS = {"compiled-in": ("ip-lab/base", "ip-lab/compiled-in"),
+            "obfuscated": ("ip-lab/compiled-in", "ip-lab/compiled-in-obfuscated"),
+            "remote": ("ip-lab/base", "ip-lab/remote-mcp")}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="ip-lab/base")
-    ap.add_argument("--out", required=True)
-    ap.add_argument("pairs", nargs="+", help="name=branch")
-    a = ap.parse_args()
-    res = {}
-    for pair in a.pairs:
-        name, branch = pair.split("=", 1)
-        res[name] = diffstat(a.base, branch)
-    pathlib.Path(a.out).write_text(json.dumps(res, indent=2))
-    for name, d in res.items():
-        print(f"{name}: {d['files_changed']} files, +{d['lines_added']}/-{d['lines_removed']} "
-              f"({d['rust_lines_added']} Rust lines in Codex)")
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
 
-if __name__ == "__main__":
-    main()
+def kind(path):
+    name = pathlib.Path(path).name
+    if "/assets/" in path or name == "Cargo.lock":
+        return "generated"
+    if name.endswith("_tests.rs") or name.startswith("test_"):
+        return "tests"
+    return "docs" if name.endswith(".md") else "code"
+
+
+result = {}
+for variant, (parent, branch) in VARIANTS.items():
+    lines = dict.fromkeys(("code", "tests", "docs", "generated"), 0)
+    for row in git("diff", "--numstat", f"{parent}...{branch}").splitlines():
+        added, _, path = row.split("\t")
+        lines[kind(path)] += int(added) if added != "-" else 0
+    touched = git("diff", "--name-only", "--diff-filter=M", f"ip-lab/base...{branch}", "--", ":/codex-rs").split()
+    result[variant] = {"lines_added": lines, "existing_codex_files_changed": touched,
+                       "commit": git("rev-parse", branch).strip()}
+    print(variant, lines, touched)
+(ROOT / "results/effort.json").write_text(json.dumps(result, indent=2) + "\n")
